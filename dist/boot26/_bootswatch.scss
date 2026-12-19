@@ -1,6 +1,10 @@
 // Boot26 5.3.8
 // Bootswatch
 
+// Lighter accent for text, links, borders and outline buttons in dark mode.
+// Adjust it together with $primary: it needs at least 4.5:1 on $body-bg-dark.
+$primary-on-dark: #818cf8 !default;
+
 // Slightly tighter letter spacing for large headings (Bootstrap has no variable for it).
 h1,
 h2,
@@ -13,4 +17,32 @@ h2,
 .display-5,
 .display-6 {
   letter-spacing: -.02em;
+}
+
+// $primary is too dark to be read on the dark background. Solid buttons and backgrounds keep it.
+@include color-mode(dark) {
+  .text-primary {
+    color: rgba(to-rgb($primary-on-dark), var(--#{$prefix}text-opacity)) !important;
+  }
+
+  .border-primary {
+    border-color: rgba(to-rgb($primary-on-dark), var(--#{$prefix}border-opacity)) !important;
+  }
+
+  .link-primary {
+    color: rgba(to-rgb($primary-on-dark), var(--#{$prefix}link-opacity, 1)) !important;
+    text-decoration-color: rgba(to-rgb($primary-on-dark), var(--#{$prefix}link-underline-opacity, 1)) !important;
+
+    &:hover,
+    &:focus {
+      $hover-color: tint-color($primary-on-dark, $link-shade-percentage);
+
+      color: rgba(to-rgb($hover-color), var(--#{$prefix}link-opacity, 1)) !important;
+      text-decoration-color: rgba(to-rgb($hover-color), var(--#{$prefix}link-underline-opacity, 1)) !important;
+    }
+  }
+
+  .btn-outline-primary {
+    @include button-outline-variant($primary-on-dark);
+  }
 }
