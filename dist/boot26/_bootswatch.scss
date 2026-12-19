@@ -1,0 +1,16 @@
+// Boot26 5.3.8
+// Bootswatch
+
+// Slightly tighter letter spacing for large headings (Bootstrap has no variable for it).
+h1,
+h2,
+.h1,
+.h2,
+.display-1,
+.display-2,
+.display-3,
+.display-4,
+.display-5,
+.display-6 {
+  letter-spacing: -.02em;
+}
