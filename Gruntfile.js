@@ -219,6 +219,17 @@ module.exports = grunt => {
     grunt.task.run('shell:rtlcss:' + theme);
   });
 
+  // clean-css writes backslashes into source map paths on Windows,
+  // but these paths are URLs and always need forward slashes
+  grunt.registerTask('fix-sourcemaps', 'normalize path separators in source maps', theme => {
+    grunt.file.expand(`${DIST_DIR}${theme}/*.map`).forEach(file => {
+      const map = grunt.file.readJSON(file);
+
+      map.sources = map.sources.map(source => source.replace(/\\/g, '/'));
+      grunt.file.write(file, JSON.stringify(map));
+    });
+  });
+
   grunt.registerTask('build', 'build a regular theme from scss', theme => {
     theme = theme ? theme : buildTheme;
 
@@ -279,6 +290,7 @@ module.exports = grunt => {
       'cssmin:dist',
       `rtlcss:${theme}`,
       'cssmin:rtl',
+      `fix-sourcemaps:${theme}`,
       'copy:css'
     ]);
   });
